@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>WEBOX | The Future of Play</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Oswald:wght@700&family=Arvo:wght@700&family=Bebas+Neue&family=BioRhyme:wght@800&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#ffffff",
+              "background-dark": "#050505",
+              gold: "#D4AF37",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Inter", "sans-serif"],
+              rockstar: ["Oswald", "sans-serif"],
+              cinematic: ["BioRhyme", "serif"],
+              outfit: ["Outfit", "sans-serif"],
+              bebas: ["Bebas Neue", "sans-serif"],
+            },
+            animation: {
+              'flicker': 'flicker 0.4s ease-in-out infinite alternate',
+              'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
+              'scanline': 'scanline 4s linear infinite',
+              'breathe': 'breathe 8s ease-in-out infinite',
+            }
+          },
+        },
+      };
+    </script>
+    <style type="text/tailwindcss">
+        @keyframes flicker {
+            0% { opacity: 0.1; transform: scale(0.98); filter: blur(2px); }
+            5% { opacity: 0.9; transform: scale(1); filter: blur(0px); }
+            10% { opacity: 0.3; }
+            15% { opacity: 1; }
+            70% { opacity: 1; }
+            72% { opacity: 0.2; }
+            75% { opacity: 1; }
+            100% { opacity: 1; }
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 20px rgba(255,255,255,0.05); }
+            50% { box-shadow: 0 0 80px rgba(255,255,255,0.25); }
+            100% { box-shadow: 0 0 20px rgba(255,255,255,0.05); }
+        }
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.95; }
+            50% { transform: scale(1.02); opacity: 1; }
+        }
+        .vignette {
+            background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.9) 100%);
+        }
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 99;
+            opacity: 0.05;
+            background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+        }
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 98;
+            background: linear-gradient(to bottom, rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
+            background-size: 100% 4px;
+        }
+        .watermark {
+            font-size: 25vw;
+            line-height: 1;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.03);
+            color: transparent;
+            user-select: none;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.39.0",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-background-dark text-white selection:bg-white selection:text-black">
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
